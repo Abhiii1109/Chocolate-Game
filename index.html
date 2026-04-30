@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chocolate Hunt!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Full-Screen Scene -->
+  <div class="game-scene">
+    <div class="sky-bg"></div>
+
+    <!-- HUD: Playful Floating Stats -->
+    <div class="game-hud">
+      <div class="stat-bubble wins">
+        <span class="stat-icon">🏆</span>
+        <div class="stat-info">
+          <span class="stat-label">WINS</span>
+          <span id="wins" class="stat-val">0</span>
+        </div>
+      </div>
+      <div class="stat-bubble losses">
+        <span class="stat-icon">💔</span>
+        <div class="stat-info">
+          <span class="stat-label">LOSSES</span>
+          <span id="losses" class="stat-val">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Game Title -->
+    <div class="game-title-area">
+      <h1 class="main-title">CHOCOLATE <span>HUNT!</span></h1>
+      <p class="subtitle" id="instrText">TAP A BOX TO FIND THE TREAT!</p>
+    </div>
+
+    <!-- Boxes on a Grass Shelf -->
+    <div class="play-area">
+      <div class="boxes-row" id="boxesRow">
+        <!-- Boxes injected by JS -->
+      </div>
+
+      <!-- Ground/Shelf -->
+      <div class="grass-shelf">
+        <div class="shelf-top"></div>
+        <div class="shelf-front"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Start Screen Overlay -->
+  <div class="overlay show" id="startScreen">
+    <div class="popup-card">
+      <div class="popup-emoji">🎁</div>
+      <h2 class="popup-title">READY?</h2>
+      <p class="popup-msg">Pick a box… will you get chocolate 🍫 or an empty one?</p>
+      <button class="play-btn" onclick="startGame()">
+        <span class="play-btn-shadow"></span>
+        <span class="play-btn-face">START GAME!</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Big Result Popup -->
+  <div class="overlay" id="overlay">
+    <div class="popup-wrap">
+      <div class="popup-card" id="popupCard">
+        <div class="popup-emoji" id="popupEmoji">🍫</div>
+        <h2 class="popup-title" id="popupTitle">YOU WIN!</h2>
+        <p class="popup-msg" id="popupMsg"></p>
+        <p class="prob-text">Here, there are 4 boxes and only 1 has chocolate 🍫, so the probability of getting it is 1 out of 4 (25%)</p>
+        <button class="play-btn" onclick="resetGame()">
+          <span class="play-btn-shadow"></span>
+          <span class="play-btn-face">PLAY AGAIN!</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+  <img src="win_icon-removebg-preview.png" class="screen-bottom-img" alt="Win Icon">
+  <script src="script.js"></script>
+</body>
+
+</html>

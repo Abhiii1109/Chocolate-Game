@@ -1,0 +1,442 @@
+/* ============================================================
+   CHOCOLATE HUNT - NINTENDO FLAT STYLE
+   NO GRADIENTS. ONLY BOLD SOLID COLORS & THICK OUTLINES.
+   ============================================================ */
+
+:root {
+  --c-sky: #87CEEB;
+  --c-grass: #4ADE80;
+  --c-grass-dark: #22C55E;
+  --c-white: #FFFFFF;
+  --c-black: #2C1810;
+  --c-yellow: #FACC15;
+  --c-red: #EF4444;
+  --c-blue: #3B82F6;
+  --c-purple: #A855F7;
+  --c-orange: #F97316;
+  --border-size: 5px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Fredoka', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--c-sky);
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ── GAME SCENE ── */
+.game-scene {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-image: url('bg.png');
+  background-size: cover;
+  background-position: center;
+}
+
+/* ── HUD ── */
+.game-hud {
+  position: absolute;
+  top: 4vh;
+  left: 0;
+  width: 100%;
+  padding: 0 5vw;
+  display: flex;
+  justify-content: space-between;
+  z-index: 50;
+}
+
+.stat-bubble {
+  background: var(--c-white);
+  border: var(--border-size) solid var(--c-black);
+  border-radius: 20px;
+  padding: 8px 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 0 var(--c-black);
+  transition: transform 0.2s;
+}
+
+.screen-bottom-img {
+  position: fixed;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: clamp(100px, 20vw, 200px);
+  height: auto;
+  z-index: 9999;
+  pointer-events: none;
+  margin: 0;
+  display: block;
+}
+
+.stat-bubble:hover {
+  transform: translateY(-2px);
+}
+
+.stat-icon {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #888;
+  letter-spacing: 1px;
+}
+
+.stat-val {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--c-black);
+}
+
+/* ── TITLE ── */
+.game-title-area {
+  margin-top: 15vh;
+  text-align: center;
+  z-index: 10;
+  padding: 0 10px;
+}
+
+.main-title {
+  font-size: clamp(2rem, 10vw, 4rem);
+  font-weight: 900;
+  color: var(--c-white);
+  -webkit-text-stroke: clamp(2px, 0.5vw, 5px) var(--c-black);
+  filter: drop-shadow(0 clamp(4px, 1vw, 10px) 0 var(--c-black));
+  letter-spacing: 2px;
+}
+
+.main-title span {
+  color: var(--c-yellow);
+}
+
+.subtitle {
+  margin-top: 1vh;
+  font-size: clamp(0.8rem, 2.5vw, 1.1rem);
+  font-weight: 700;
+  color: var(--c-black);
+  background: var(--c-white);
+  padding: 4px 15px;
+  border-radius: 50px;
+  border: 3px solid var(--c-black);
+  display: inline-block;
+}
+
+/* ── PLAY AREA ── */
+.play-area {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 0;
+}
+
+.boxes-row {
+  display: flex;
+  gap: clamp(10px, 4vw, 30px);
+  margin-bottom: -15px;
+  z-index: 20;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 900px;
+  padding: 0 20px;
+}
+
+/* ── BOX STYLING ── */
+.box-wrapper {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.box-wrapper:hover:not(.opened) {
+  transform: scale(1.05) rotate(2deg);
+}
+
+.box-wrapper:active:not(.opened) {
+  transform: scale(0.95);
+}
+
+.box-svg-wrap {
+  width: clamp(80px, 20vw, 150px);
+  height: auto;
+  aspect-ratio: 3/4;
+  filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.2));
+}
+
+.box-label {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--c-white);
+  border: 2px solid var(--c-black);
+  padding: 1px 10px;
+  border-radius: 8px;
+  font-weight: 900;
+  font-size: 0.8rem;
+  box-shadow: 0 3px 0 var(--c-black);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.box-wrapper:hover .box-label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+/* Lid animation */
+.box-wrapper.opened .lid-group {
+  transform: translateY(-60px) rotate(-15deg);
+  opacity: 0;
+}
+
+/* ── GRASS SHELF ── */
+.grass-shelf {
+  width: 100%;
+  height: clamp(60px, 15vh, 120px);
+  position: relative;
+  z-index: 5;
+}
+
+.shelf-top {
+  height: clamp(20px, 4vh, 40px);
+  background: var(--c-grass);
+  border-top: 4px solid var(--c-black);
+}
+
+.shelf-front {
+  height: 100%;
+  background: var(--c-grass-dark);
+  border-top: 4px solid var(--c-black);
+}
+
+/* ── OVERLAY ── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.overlay.show {
+  display: flex;
+  animation: fadeIn 0.3s;
+}
+
+.popup-card {
+  background: var(--c-white);
+  border: clamp(4px, 1vw, 8px) solid var(--c-black);
+  border-radius: 30px;
+  padding: clamp(20px, 5vw, 40px);
+  text-align: center;
+  box-shadow: 0 clamp(10px, 2vw, 20px) 0 var(--c-black);
+  max-width: 450px;
+  width: 100%;
+  transform: scale(0.8);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.overlay.show .popup-card {
+  transform: scale(1);
+}
+
+.popup-emoji {
+  font-size: clamp(3rem, 15vw, 5rem);
+  margin-bottom: 15px;
+}
+
+.popup-title {
+  font-size: clamp(1.5rem, 8vw, 2.5rem);
+  font-weight: 900;
+  color: var(--c-black);
+  margin-bottom: 10px;
+}
+
+.popup-msg {
+  font-size: clamp(0.9rem, 4vw, 1.1rem);
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.prob-text {
+  font-size: clamp(0.8rem, 3.5vw, 0.95rem);
+  font-weight: 700;
+  color: var(--c-blue);
+  background: #EFF6FF;
+  border: 2px solid var(--c-black);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 25px;
+  line-height: 1.4;
+}
+
+/* ── BIG BUTTON ── */
+.play-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+.play-btn-face {
+  display: block;
+  background: var(--c-orange);
+  color: var(--c-white);
+  font-size: clamp(1.1rem, 5vw, 1.5rem);
+  font-weight: 900;
+  padding: 12px 0;
+  border: 4px solid var(--c-black);
+  border-radius: 15px;
+  position: relative;
+  z-index: 2;
+  transform: translateY(-6px);
+  transition: transform 0.1s;
+}
+
+.play-btn-shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--c-black);
+  border-radius: 15px;
+  z-index: 1;
+}
+
+.play-btn:active .play-btn-face {
+  transform: translateY(0);
+}
+
+/* Confetti */
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  pointer-events: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Choco Pop */
+.choc-pop,
+.empty-pop {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  font-size: clamp(3rem, 10vw, 4rem);
+  z-index: 30;
+  pointer-events: none;
+}
+
+.box-wrapper.opened.has-choc .choc-pop {
+  animation: chocoBounce 0.8s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes chocoBounce {
+  0% {
+    transform: translateX(-50%) scale(0) translateY(100px);
+  }
+
+  60% {
+    transform: translateX(-50%) scale(1.5) translateY(-100px);
+  }
+
+  100% {
+    transform: translateX(-50%) scale(1.2) translateY(-70px);
+  }
+}
+
+@keyframes statBump {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.4);
+  }
+}
+
+.bump {
+  animation: statBump 0.4s;
+}
+
+/* Perfecting small screen experience */
+@media (max-width: 480px) {
+  .game-hud {
+    top: 2vh;
+    padding: 0 10px;
+  }
+
+  .stat-bubble {
+    padding: 5px 10px;
+    border-radius: 15px;
+  }
+
+  .boxes-row {
+    gap: 8px;
+    padding-bottom: 20px;
+  }
+
+  .screen-bottom-img {
+    width: 80px;
+  }
+}
+
+@media (max-height: 500px) {
+  .game-title-area {
+    margin-top: 10vh;
+  }
+
+  .main-title {
+    font-size: 1.5rem;
+  }
+
+  .boxes-row {
+    margin-bottom: -5px;
+  }
+
+  .box-svg-wrap {
+    width: 60px;
+  }
+}
